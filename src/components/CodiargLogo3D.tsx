@@ -2,7 +2,13 @@ import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
-export const CodiargLogo3D: React.FC = () => {
+interface CodiargLogo3DProps {
+  className?: string;
+}
+
+export const CodiargLogo3D: React.FC<CodiargLogo3DProps> = ({
+  className = '-mx-6 sm:-mx-10 lg:-mx-14 w-[calc(100%+3rem)] sm:w-[calc(100%+5rem)] lg:w-[calc(100%+7rem)] h-[460px] sm:h-[560px] lg:h-[650px]',
+}) => {
   const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -811,11 +817,11 @@ export const CodiargLogo3D: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative -mx-6 sm:-mx-10 lg:-mx-14 w-[calc(100%+3rem)] sm:w-[calc(100%+5rem)] lg:w-[calc(100%+7rem)] h-[460px] sm:h-[560px] lg:h-[650px] select-none">
+    <div className={`relative select-none ${className}`}>
       {/* Halo de luz suave detrás de la figura 3D sin cajas ni bordes */}
-      <div className="pointer-events-none absolute inset-0 m-auto h-[76%] w-[76%] rounded-full bg-[radial-gradient(circle,rgba(0,150,246,0.42)_0%,rgba(88,204,2,0.14)_50%,transparent_75%)] blur-2xl" />
+      <div className="pointer-events-none absolute inset-0 m-auto h-[78%] w-[78%] rounded-full bg-[radial-gradient(circle,rgba(0,150,246,0.42)_0%,rgba(88,204,2,0.16)_50%,transparent_75%)] blur-2xl" />
 
-      {/* Lienzo WebGL 3D transparente con margen amplio a izquierda y derecha */}
+      {/* Lienzo WebGL 3D transparente */}
       <div
         ref={mountRef}
         className="relative z-10 w-full h-full cursor-grab active:cursor-grabbing"
