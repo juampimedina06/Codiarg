@@ -12,86 +12,91 @@ export interface AssistantResponse {
 }
 
 /**
- * Decoupled assistant service.
- * Replace the body of `sendAssistantMessage` with a real AI API call
- * (e.g. fetch('/api/chat', ...)) when the backend agent is ready.
+ * Decoupled assistant service aligned with Codiarg's 5 commercial services.
+ * Replace `sendAssistantMessage` with a real AI API call when backend is ready.
  */
 export async function sendAssistantMessage(
   prompt: string
 ): Promise<AssistantResponse> {
-  // Simulate brief thinking delay for natural chat UX
   await new Promise((resolve) => setTimeout(resolve, 650));
 
   const normalized = prompt.toLowerCase();
 
-  if (normalized.includes('e-commerce') || normalized.includes('ecommerce') || normalized.includes('tienda online')) {
+  if (
+    normalized.includes('integr') ||
+    normalized.includes('planilla') ||
+    normalized.includes('excel') ||
+    normalized.includes('crm') ||
+    normalized.includes('administraci')
+  ) {
     return {
-      suggestedPlan: 'Plan Escala E-commerce',
+      suggestedPlan: 'Integraciones · Todas tus herramientas hablando entre sí',
       reply:
-        'Excelente rubro. Para E-commerce combinamos tienda optimizada para conversión, bot 24/7 que recupera carritos y cierra ventas por WhatsApp, anuncios y videos creativos orientados a ROAS. Dejanos tu WhatsApp o email abajo y te armamos un diagnóstico a medida en menos de 24 hs.',
+        'Idea concreta para arrancar hoy: conectamos tu WhatsApp, pagos (MercadoPago/bancos) y planillas o CRM para que cada cobro actualice stock, emita comprobante y te mande un cierre diario sin copiar ni pegar nada a mano. Dejanos tu WhatsApp o email abajo y lo vemos en 15 minutos.',
     };
   }
 
-  if (normalized.includes('inmobiliaria') || normalized.includes('desarrolladora') || normalized.includes('propiedad')) {
+  if (
+    normalized.includes('ia') ||
+    normalized.includes('bot') ||
+    normalized.includes('whatsapp') ||
+    normalized.includes('atenci') ||
+    normalized.includes('consulta') ||
+    normalized.includes('turno')
+  ) {
     return {
-      suggestedPlan: 'Plan Captación Inmobiliaria',
+      suggestedPlan: 'IA aplicada a negocios · Asistente 24/7',
       reply:
-        'Gran oportunidad. Para inmobiliarias y desarrolladoras implementamos campañas de Google Ads con intención real, videos que destacan propiedades y un bot IA 24/7 que califica interesados y agenda visitas automáticamente. Dejanos tu contacto abajo y lo vemos juntos.',
+        'Idea concreta para arrancar hoy: implementamos un asistente conectado a tu catálogo o agenda real que responde consultas en menos de 10 segundos, filtra interesados y agenda turnos o envía link de pago las 24 hs — derivando a tu equipo solo los casos complejos. Dejanos tu contacto abajo y lo charlamos.',
     };
   }
 
-  if (normalized.includes('clínica') || normalized.includes('clinica') || normalized.includes('estética') || normalized.includes('estetica') || normalized.includes('salud')) {
+  if (
+    normalized.includes('infraestructura') ||
+    normalized.includes('seguridad') ||
+    normalized.includes('caida') ||
+    normalized.includes('caída') ||
+    normalized.includes('velocidad') ||
+    normalized.includes('estabilidad')
+  ) {
     return {
-      suggestedPlan: 'Plan Turnos & Pacientes',
+      suggestedPlan: 'Infraestructura y seguridad · Sistemas rápidos y estables',
       reply:
-        'Perfecto. En salud y estética armamos campañas enfocadas en tratamientos rentables, videos que generan confianza y un sistema/bot 24/7 que responde dudas y agenda turnos sin perder consultas. Dejanos tu WhatsApp o email abajo y te escribimos hoy mismo.',
+        'Idea concreta para arrancar hoy: auditamos tus sistemas actuales, configuramos backups automáticos, monitoreo 24/7 y optimización para que tu operación aguante picos de ventas sin caídas ni pérdida de datos. Dejanos tu WhatsApp o email abajo y coordinamos 15 minutos.',
     };
   }
 
-  if (normalized.includes('gastronomía') || normalized.includes('gastronomia') || normalized.includes('delivery') || normalized.includes('restaurante')) {
+  if (
+    normalized.includes('rubro') ||
+    normalized.includes('saas') ||
+    normalized.includes('sistema') ||
+    normalized.includes('software') ||
+    normalized.includes('medida')
+  ) {
     return {
-      suggestedPlan: 'Plan Pedidos Directos Gastronomía',
+      suggestedPlan: 'SaaS vertical · Software pensado para tu rubro',
       reply:
-        'Buenísimo. Para gastronomía y delivery creamos tu canal de pedidos propios sin comisiones abusivas, bot automático de toma de pedidos por WhatsApp y videos/anuncios geolocalizados para llenar tus horarios clave. Dejanos tu contacto abajo y te mostramos cómo aplicarlo.',
+        'Idea concreta para arrancar hoy: diseñamos un tablero a medida de cómo trabaja tu industria (pedidos, stock, turnos o clientes) sin funciones de sobra ni comisiones por venta. Dejanos tu contacto abajo y te mostramos un prototipo inicial.',
     };
   }
 
-  if (normalized.includes('bot') || normalized.includes('whatsapp') || normalized.includes('automatiz')) {
+  if (
+    normalized.includes('automatiz') ||
+    normalized.includes('horas') ||
+    normalized.includes('repetitiv') ||
+    normalized.includes('venta')
+  ) {
     return {
-      suggestedPlan: 'Bot & Automatización IA 24/7',
+      suggestedPlan: 'Automatización empresarial · Menos trabajo manual',
       reply:
-        'Perfecto. Podemos implementar un agente automático que responda consultas al instante, califique interesados y derive o cierre ventas las 24 horas. Nuestro asistente IA completo se conecta pronto acá; mientras tanto, dejame tu WhatsApp o email abajo y te armamos una propuesta en menos de 24 hs.',
-    };
-  }
-
-  if (normalized.includes('ads') || normalized.includes('anuncio') || normalized.includes('publicidad') || normalized.includes('tráfico') || normalized.includes('trafico')) {
-    return {
-      suggestedPlan: 'Gestión de Anuncios & Performance (Google Ads)',
-      reply:
-        'Excelente punto de partida. Estructuramos campañas de Google Ads y tráfico pago enfocadas en captar demanda con intención real de compra, con métricas claras de retorno. Dejanos tu contacto abajo y evaluamos tu negocio para armar el plan.',
-    };
-  }
-
-  if (normalized.includes('video') || normalized.includes('reel') || normalized.includes('creativo') || normalized.includes('contenido')) {
-    return {
-      suggestedPlan: 'Creación de Videos & Creativos',
-      reply:
-        'Buenísimo. Producimos piezas audiovisuales y videos cortos pensados específicamente para frenar el scroll y convertir en anuncios y redes. Dejanos tu WhatsApp o correo y te mostramos cómo lo aplicamos a tu rubro.',
-    };
-  }
-
-  if (normalized.includes('sistema') || normalized.includes('web') || normalized.includes('app') || normalized.includes('tienda')) {
-    return {
-      suggestedPlan: 'Sistema a Medida',
-      reply:
-        'Genial. Diseñamos y programamos sistemas, tiendas y plataformas 100% a medida pensadas para convertir visitas en ventas y ordenar tu operación. Dejanos tu contacto abajo y coordinamos una llamada rápida.',
+        'Idea concreta para arrancar hoy: tomamos la tarea repetitiva que más horas te quita (seguimiento de presupuestos, carga de pedidos o cobranzas) y armamos un flujo automático con alertas en puntos críticos. Dejanos tu WhatsApp o email abajo y charlamos 15 minutos.',
     };
   }
 
   return {
-    suggestedPlan: 'Plan Integral por Comisión',
+    suggestedPlan: 'Diagnóstico de cuello de botella',
     reply:
-      'Entendido. En Codiarg escalamos ventas combinando sistema a medida, bot 24/7, gestión de anuncios y creación de videos bajo un modelo alineado a resultados (por comisión) o por servicio puntual. Dejanos tu WhatsApp o email abajo y te escribimos en menos de 24 hs con un diagnóstico.',
+      'Buenísimo. Contame brevemente cuál es hoy la tarea que más tiempo les quita (responder WhatsApp, pasar datos a planillas, seguimiento de ventas o facturación) y te tiro una idea concreta de qué automatizar primero. Si preferís ir directo, dejanos tu WhatsApp abajo.',
   };
 }
 
@@ -113,10 +118,10 @@ export async function submitLeadFromChat(payload: {
         _subject: `Nueva consulta desde Chat Codiarg (${payload.suggestedPlan})`,
         _captcha: 'false',
         _template: 'table',
-        'Plan / Interés': payload.suggestedPlan,
+        'Solución sugerida': payload.suggestedPlan,
         'Canal Preferido': payload.channel,
         Contacto: payload.contact,
-        'Mensaje del Cliente': payload.prompt,
+        'Cuello de botella': payload.prompt,
       }),
     }
   );
