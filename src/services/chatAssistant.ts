@@ -24,6 +24,38 @@ export async function sendAssistantMessage(
 
   const normalized = prompt.toLowerCase();
 
+  if (normalized.includes('e-commerce') || normalized.includes('ecommerce') || normalized.includes('tienda online')) {
+    return {
+      suggestedPlan: 'Plan Escala E-commerce',
+      reply:
+        'Excelente rubro. Para E-commerce combinamos tienda optimizada para conversión, bot 24/7 que recupera carritos y cierra ventas por WhatsApp, anuncios y videos creativos orientados a ROAS. Dejanos tu WhatsApp o email abajo y te armamos un diagnóstico a medida en menos de 24 hs.',
+    };
+  }
+
+  if (normalized.includes('inmobiliaria') || normalized.includes('desarrolladora') || normalized.includes('propiedad')) {
+    return {
+      suggestedPlan: 'Plan Captación Inmobiliaria',
+      reply:
+        'Gran oportunidad. Para inmobiliarias y desarrolladoras implementamos campañas de Google Ads con intención real, videos que destacan propiedades y un bot IA 24/7 que califica interesados y agenda visitas automáticamente. Dejanos tu contacto abajo y lo vemos juntos.',
+    };
+  }
+
+  if (normalized.includes('clínica') || normalized.includes('clinica') || normalized.includes('estética') || normalized.includes('estetica') || normalized.includes('salud')) {
+    return {
+      suggestedPlan: 'Plan Turnos & Pacientes',
+      reply:
+        'Perfecto. En salud y estética armamos campañas enfocadas en tratamientos rentables, videos que generan confianza y un sistema/bot 24/7 que responde dudas y agenda turnos sin perder consultas. Dejanos tu WhatsApp o email abajo y te escribimos hoy mismo.',
+    };
+  }
+
+  if (normalized.includes('gastronomía') || normalized.includes('gastronomia') || normalized.includes('delivery') || normalized.includes('restaurante')) {
+    return {
+      suggestedPlan: 'Plan Pedidos Directos Gastronomía',
+      reply:
+        'Buenísimo. Para gastronomía y delivery creamos tu canal de pedidos propios sin comisiones abusivas, bot automático de toma de pedidos por WhatsApp y videos/anuncios geolocalizados para llenar tus horarios clave. Dejanos tu contacto abajo y te mostramos cómo aplicarlo.',
+    };
+  }
+
   if (normalized.includes('bot') || normalized.includes('whatsapp') || normalized.includes('automatiz')) {
     return {
       suggestedPlan: 'Bot & Automatización IA 24/7',

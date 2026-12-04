@@ -1,13 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import {
-  ArrowUpRight,
-  MessageSquare,
-  TrendingUp,
-  Briefcase,
-  Users,
-  Grid2x2,
-} from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { AuroraWavesBackground } from './components/AuroraWavesBackground';
 import { HeroChatSection } from './components/HeroChatSection';
 import { WhatWeDoSection } from './components/WhatWeDoSection';
@@ -18,51 +11,20 @@ import {
   BlurText,
   ClickSpark,
   DecryptedText,
-  Dock,
-  DockItem,
   Magnet,
   StarBorder,
 } from './components/reactbits';
 import { REAL_PROJECTS, Project } from './data/projectsData';
-
-const DOCK_ITEMS: DockItem[] = [
-  {
-    id: 'inicio',
-    label: 'Chat IA',
-    href: '#inicio',
-    icon: <MessageSquare className="h-5 w-5" />,
-  },
-  {
-    id: 'que-hacemos',
-    label: 'Qué Hacemos',
-    href: '#que-hacemos',
-    icon: <TrendingUp className="h-5 w-5" />,
-  },
-  {
-    id: 'casos',
-    label: 'Casos de Éxito',
-    href: '#casos',
-    icon: <Briefcase className="h-5 w-5" />,
-  },
-  {
-    id: 'quienes-somos',
-    label: 'Quiénes Somos',
-    href: '#quienes-somos',
-    icon: <Users className="h-5 w-5" />,
-  },
-  {
-    id: 'servicios',
-    label: 'Servicios',
-    href: '#servicios-individuales',
-    icon: <Grid2x2 className="h-5 w-5" />,
-  },
-];
 
 export const App: React.FC = () => {
   const [selectedDetailProject, setSelectedDetailProject] =
     useState<Project | null>(null);
   const [externalPrompt, setExternalPrompt] = useState<{
     text: string;
+    nonce: number;
+  } | null>(null);
+  const [chatModeSignal, setChatModeSignal] = useState<{
+    open: boolean;
     nonce: number;
   } | null>(null);
 
@@ -145,7 +107,13 @@ export const App: React.FC = () => {
           transition={{ type: 'spring', stiffness: 110, damping: 20 }}
           className="flex items-center justify-between gap-4 w-full max-w-5xl rounded-full bg-[#061B33]/85 backdrop-blur-2xl border border-white/25 px-4 sm:px-5 py-2 shadow-[0_15px_45px_rgba(4,20,40,0.55)]"
         >
-          <a href="#inicio" className="group flex items-center gap-2.5">
+          <a
+            href="#inicio"
+            onClick={() =>
+              setChatModeSignal({ open: false, nonce: Date.now() })
+            }
+            className="group flex items-center gap-2.5"
+          >
             <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#0096F6] border-2 border-white p-0.5 shadow-[0_0_18px_rgba(0,150,246,0.45)] group-hover:scale-105 transition-transform">
               <img
                 src="/codiarg-logo.png"
@@ -194,6 +162,9 @@ export const App: React.FC = () => {
             <StarBorder roundedClassName="rounded-full" speed="3.5s">
               <a
                 href="#inicio"
+                onClick={() =>
+                  setChatModeSignal({ open: true, nonce: Date.now() })
+                }
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#061B33] hover:bg-[#0A2542] text-white px-4 py-2 text-xs sm:text-sm font-bold transition-colors"
               >
                 <span>Hablar ahora</span>
@@ -204,7 +175,10 @@ export const App: React.FC = () => {
         </motion.nav>
       </header>
 
-      <HeroChatSection externalPrompt={externalPrompt} />
+      <HeroChatSection
+        externalPrompt={externalPrompt}
+        chatModeSignal={chatModeSignal}
+      />
 
       <WhatWeDoSection onSelectPrompt={handleSelectPrompt} />
 
@@ -244,7 +218,7 @@ export const App: React.FC = () => {
 
       <AboutUsSection onSelectService={handleSelectPrompt} />
 
-      <footer className="relative z-10 border-t border-white/15 bg-[#041428]/90 py-10 pb-24 md:pb-24 px-6 sm:px-12">
+      <footer className="relative z-10 border-t border-white/15 bg-[#041428]/90 py-10 px-6 sm:px-12">
         <div className="mx-auto max-w-[1440px] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#BAE6FD]">
           <div className="flex items-center gap-3">
             <img
@@ -258,8 +232,6 @@ export const App: React.FC = () => {
           <div>© {new Date().getFullYear()} Codiarg.</div>
         </div>
       </footer>
-
-      <Dock items={DOCK_ITEMS} />
     </div>
     </ClickSpark>
   );
