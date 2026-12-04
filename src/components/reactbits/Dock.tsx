@@ -12,6 +12,7 @@ export interface DockItem {
   label: string;
   href: string;
   icon: React.ReactNode;
+  onClick?: () => void;
 }
 
 const DockIconButton: React.FC<{
@@ -36,6 +37,7 @@ const DockIconButton: React.FC<{
     <motion.a
       ref={ref}
       href={item.href}
+      onClick={item.onClick}
       style={{ width, height: width }}
       aria-label={item.label}
       className="group relative flex items-center justify-center rounded-2xl bg-[#0A2542]/90 hover:bg-[#0096F6]/30 border border-white/20 hover:border-[#58CC02] text-[#BAE6FD] hover:text-white transition-colors shadow-lg"

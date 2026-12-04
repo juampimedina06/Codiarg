@@ -4,11 +4,13 @@ import {
   Mic,
   MicOff,
   ArrowUp,
+  ArrowUpRight,
+  ArrowLeft,
   Sparkles,
-  Bot,
-  TrendingUp,
-  Video,
-  Layers,
+  ShoppingBag,
+  Building2,
+  Stethoscope,
+  UtensilsCrossed,
   RotateCcw,
   Check,
   Loader2,
@@ -52,42 +54,95 @@ interface SpeechRecognitionLike {
 
 const QUICK_PROMPTS = [
   {
-    id: 'comision',
-    label: 'Escalar mis ventas por comisión',
+    id: 'ecommerce',
+    label: 'E-commerce / Tienda Online',
     prompt:
-      'Quiero conocer cómo funciona el plan integral por comisión para escalar las ventas de mi negocio.',
-    icon: TrendingUp,
+      'Mi negocio es del rubro E-commerce / Tienda Online y quiero escalar mis ventas.',
+    icon: ShoppingBag,
   },
   {
-    id: 'bot',
-    label: 'Bot que atienda y venda 24/7',
+    id: 'inmobiliaria',
+    label: 'Inmobiliaria / Desarrolladora',
     prompt:
-      'Necesito un bot inteligente que responda consultas y cierre ventas automáticamente las 24 horas.',
-    icon: Bot,
+      'Mi negocio es del rubro Inmobiliaria / Desarrolladora y quiero captar más clientes y automatizar consultas.',
+    icon: Building2,
   },
   {
-    id: 'ads-video',
-    label: 'Google Ads + videos que vendan',
+    id: 'salud',
+    label: 'Clínica / Estética / Salud',
     prompt:
-      'Quiero atraer más clientes con campañas de Google Ads y videos pensados para convertir.',
-    icon: Video,
+      'Mi negocio es del rubro Clínica / Estética / Salud y quiero más turnos y pacientes.',
+    icon: Stethoscope,
   },
   {
-    id: 'sistema',
-    label: 'Sistema o web a medida',
+    id: 'gastronomia',
+    label: 'Gastronomía / Delivery',
     prompt:
-      'Necesito un sistema o plataforma web a medida para ordenar mi negocio y vender más.',
-    icon: Layers,
+      'Mi negocio es del rubro Gastronomía / Delivery y quiero vender más pedidos directos y automatizar la atención.',
+    icon: UtensilsCrossed,
   },
 ];
 
+const heroWrapperVariants = {
+  hidden: {},
+  visible: {},
+  exit: {},
+};
+
+const leftColumnVariants = {
+  hidden: { opacity: 0, x: -90 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] as const },
+  },
+  exit: {
+    opacity: 0,
+    x: '-110%',
+    transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] as const },
+  },
+};
+
+const rightColumnVariants = {
+  hidden: { opacity: 0, x: 90 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] as const },
+  },
+  exit: {
+    opacity: 0,
+    x: '110%',
+    transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] as const },
+  },
+};
+
+const chatViewVariants = {
+  hidden: { opacity: 0, scale: 0.94, y: 24 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: { duration: 0.48, ease: [0.16, 1, 0.3, 1] as const },
+  },
+  exit: {
+    opacity: 0,
+    scale: 0.94,
+    y: -16,
+    transition: { duration: 0.32, ease: [0.4, 0, 1, 1] as const },
+  },
+};
+
 interface HeroChatSectionProps {
   externalPrompt?: { text: string; nonce: number } | null;
+  chatModeSignal?: { open: boolean; nonce: number } | null;
 }
 
 export const HeroChatSection: React.FC<HeroChatSectionProps> = ({
   externalPrompt,
+  chatModeSignal,
 }) => {
+  const [isChatOpen, setIsChatOpen] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isThinking, setIsThinking] = useState(false);
@@ -116,12 +171,24 @@ export const HeroChatSection: React.FC<HeroChatSectionProps> = ({
 
   useEffect(() => {
     if (externalPrompt?.text) {
+      setIsChatOpen(true);
       setInput(externalPrompt.text);
       setTimeout(() => {
         textareaRef.current?.focus();
-      }, 250);
+      }, 650);
     }
   }, [externalPrompt]);
+
+  useEffect(() => {
+    if (chatModeSignal) {
+      setIsChatOpen(chatModeSignal.open);
+      if (chatModeSignal.open) {
+        setTimeout(() => {
+          textareaRef.current?.focus();
+        }, 650);
+      }
+    }
+  }, [chatModeSignal]);
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -296,26 +363,126 @@ export const HeroChatSection: React.FC<HeroChatSectionProps> = ({
   return (
     <section
       id="inicio"
-      className="relative z-10 min-h-screen flex flex-col justify-between pt-24 pb-8 px-4 sm:px-6"
+      className="relative z-10 min-h-screen flex flex-col justify-between pt-24 pb-8 px-4 sm:px-6 overflow-x-clip"
     >
-      <div className="my-auto mx-auto w-full max-w-3xl flex flex-col items-center">
-        <motion.div
-          layout
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ type: 'spring', stiffness: 100, damping: 18 }}
-          className={`flex items-center justify-center transition-all duration-500 ${
-            hasConversation ? 'mb-2' : 'mb-3'
-          }`}
-        >
-          <CodiargLogo3D
-            className={
-              hasConversation
-                ? 'w-[125px] h-[125px] sm:w-[145px] sm:h-[145px]'
-                : 'w-[190px] h-[190px] sm:w-[235px] sm:h-[235px]'
-            }
-          />
-        </motion.div>
+      <div className="my-auto w-full">
+        <AnimatePresence mode="wait">
+          {!isChatOpen ? (
+            <motion.div
+              key="classic-hero"
+              variants={heroWrapperVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              className="mx-auto max-w-[1520px] px-2 sm:px-6 pt-4 lg:pt-8"
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-6">
+                {/* LEFT COLUMN: EDITORIAL MANIFESTO & CTAS */}
+                <motion.div
+                  variants={leftColumnVariants}
+                  className="lg:col-span-6 space-y-6 relative z-20"
+                >
+                  <div className="inline-flex items-center gap-3 rounded-full bg-white/10 border border-white/30 px-5 py-2 backdrop-blur-xl shadow-lg">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#58CC02] animate-ping" />
+                    <DecryptedText
+                      text="INGENIERÍA DE SOFTWARE A MEDIDA"
+                      className="text-xs sm:text-sm font-bold tracking-wider text-white"
+                    />
+                  </div>
+
+                  <div className="space-y-1 sm:space-y-2">
+                    <div className="font-display text-[clamp(2.5rem,5.4vw,5.6rem)] font-bold leading-[0.95] tracking-tight text-white drop-shadow-[0_8px_24px_rgba(6,27,51,0.45)]">
+                      TU IDEA, HECHA
+                    </div>
+
+                    <div className="font-display text-[clamp(2.5rem,5.4vw,5.6rem)] font-bold leading-[0.95] text-stroke-white cursor-default select-none">
+                      TECNOLOGÍA
+                    </div>
+
+                    <div className="font-display text-[clamp(2.5rem,5.4vw,5.6rem)] font-bold leading-[0.95] bg-gradient-to-r from-white via-[#BAE6FD] to-[#58CC02] bg-clip-text text-transparent drop-shadow-[0_6px_20px_rgba(6,27,51,0.4)]">
+                      QUE DOMINA.
+                    </div>
+                  </div>
+
+                  <p className="max-w-xl text-base sm:text-xl text-[#E0F2FE] font-medium leading-relaxed">
+                    Transformamos tu visión en software a medida de alto impacto:
+                    creamos soluciones únicas basadas{' '}
+                    <span className="text-[#58CC02] font-bold">
+                      exactamente en tu idea
+                    </span>
+                    .
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-4 pt-2">
+                    <Magnet strength={0.2}>
+                      <StarBorder roundedClassName="rounded-full" speed="3.5s">
+                        <button
+                          type="button"
+                          onClick={() => setIsChatOpen(true)}
+                          className="inline-flex items-center gap-2.5 rounded-full bg-[#061B33] hover:bg-[#0A2542] text-white px-7 py-3.5 text-sm sm:text-base font-bold transition-colors"
+                        >
+                          <Sparkles className="h-4 w-4 text-[#58CC02]" />
+                          <span>Chatear con nuestra IA</span>
+                          <ArrowUpRight className="h-5 w-5 text-[#58CC02]" />
+                        </button>
+                      </StarBorder>
+                    </Magnet>
+
+                    <a
+                      href="#casos"
+                      className="inline-flex items-center gap-2 rounded-full border-2 border-white/35 bg-white/10 hover:bg-white hover:text-[#061B33] px-7 py-3.5 text-sm sm:text-base font-bold text-white transition-all"
+                    >
+                      <span>Explorar proyectos</span>
+                    </a>
+                  </div>
+                </motion.div>
+
+                {/* RIGHT COLUMN: INTERACTIVE 3D CODIARG MASCOT */}
+                <motion.div
+                  variants={rightColumnVariants}
+                  className="lg:col-span-6 relative flex items-center justify-center"
+                >
+                  <CodiargLogo3D />
+                </motion.div>
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="ai-chat-screen"
+              variants={chatViewVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              className="mx-auto w-full max-w-3xl flex flex-col items-center"
+            >
+              <div className="w-full flex justify-start mb-2">
+                <button
+                  type="button"
+                  onClick={() => setIsChatOpen(false)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] hover:bg-white/15 border border-white/20 px-3.5 py-1.5 text-xs font-semibold text-[#BAE6FD] hover:text-white backdrop-blur-md transition-colors"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5 text-[#58CC02]" />
+                  <span>Volver al inicio</span>
+                </button>
+              </div>
+
+              <motion.div
+                layout
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ type: 'spring', stiffness: 100, damping: 18 }}
+                className={`flex items-center justify-center transition-all duration-500 ${
+                  hasConversation ? 'mb-2' : 'mb-3'
+                }`}
+              >
+                <CodiargLogo3D
+                  className={
+                    hasConversation
+                      ? 'w-[125px] h-[125px] sm:w-[145px] sm:h-[145px]'
+                      : 'w-[190px] h-[190px] sm:w-[235px] sm:h-[235px]'
+                  }
+                />
+              </motion.div>
 
         <AnimatePresence mode="wait">
           {!hasConversation ? (
@@ -485,23 +652,28 @@ export const HeroChatSection: React.FC<HeroChatSectionProps> = ({
 
         <motion.div
           layout
-          className="w-full flex flex-wrap items-center justify-center gap-2 mb-3.5"
+          className="w-full flex flex-col items-center gap-2.5 mb-3.5"
         >
-          {QUICK_PROMPTS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Magnet key={item.id} strength={0.18}>
-                <button
-                  type="button"
-                  onClick={() => handleSend(item.prompt)}
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#061B33]/75 hover:bg-[#0A2B50] border border-white/20 hover:border-[#58CC02]/60 backdrop-blur-xl px-3.5 py-2 text-xs sm:text-[13px] font-medium text-[#E0F2FE] hover:text-white transition-all shadow-sm"
-                >
-                  <Icon className="h-3.5 w-3.5 text-[#58CC02] group-hover:scale-110 transition-transform" />
-                  <span>{item.label}</span>
-                </button>
-              </Magnet>
-            );
-          })}
+          <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#BAE6FD]/80">
+            ¿De qué rubro es tu negocio?
+          </span>
+          <div className="w-full flex flex-wrap items-center justify-center gap-2">
+            {QUICK_PROMPTS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Magnet key={item.id} strength={0.18}>
+                  <button
+                    type="button"
+                    onClick={() => handleSend(item.prompt)}
+                    className="group inline-flex items-center gap-2 rounded-full bg-[#061B33]/75 hover:bg-[#0A2B50] border border-white/20 hover:border-[#58CC02]/60 backdrop-blur-xl px-3.5 py-2 text-xs sm:text-[13px] font-medium text-[#E0F2FE] hover:text-white transition-all shadow-sm"
+                  >
+                    <Icon className="h-3.5 w-3.5 text-[#58CC02] group-hover:scale-110 transition-transform" />
+                    <span>{item.label}</span>
+                  </button>
+                </Magnet>
+              );
+            })}
+          </div>
         </motion.div>
 
         <StarBorder
@@ -582,6 +754,9 @@ export const HeroChatSection: React.FC<HeroChatSectionProps> = ({
             {voiceNotice}
           </p>
         )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       <div className="pt-6 flex justify-center">
